@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Love Page</title>
+
+<style>
+/* ===== CSS ===== */
+body {
+    margin:0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: url('https://i.postimg.cc/KY49hDV7/SN.jpg') no-repeat center center/cover;
+    backdrop-filter: blur(6px);
+}
+
+.password-box {
+    background: rgba(255,255,255,0.5);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.password-box input {
+    padding:10px;
+    width:80%;
+    margin-top:10px;
+    border-radius:10px;
+    border:none;
+}
+
+.password-box button {
+    padding:10px 20px;
+    margin-top:10px;
+    border:none;
+    background:pink;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#content-screen {
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    height:100vh;
+    background:pink;
+    position:relative;
+}
+
+#content-screen h1 { font-size:2em; margin-bottom:20px; }
+#content-screen p { font-size:1.2em; max-width:500px; }
+
+@keyframes floatHearts {
+  0% {transform: translateY(100vh) rotate(0deg); opacity:1;}
+  100% {transform: translateY(-10vh) rotate(360deg); opacity:0;}
+}
+
+.heart {
+  position:absolute;
+  color:red;
+  font-size:24px;
+  animation: floatHearts 4s linear infinite;
+}
+</style>
+
+</head>
+<body>
+
+<div id="password-screen">
+  <div class="password-box">
+    <h2>الباسورد: اسمك ي بسبوس ♥️</h2>
+    <input type="password" id="password-input" placeholder="ادخل الباسورد">
+    <button id="password-btn">ادخل</button>
+  </div>
+</div>
+
+<div id="content-screen">
+  <h1>صباح الخير يا كل خيري 💖</h1>
+  <p>يارب يومك يبقي حلو شبهك... ولأني بحب النوادر فبحبك يبسبوستي ♥️</p>
+  <audio id="bgmusic" controls loop>
+    <source src="https://drive.google.com/uc?export=download&id=1PoIWlnoX0oGXiFbFmIQ4V8hR8M0QvK8g" type="audio/mp3">
+  </audio>
+</div>
+
+<script>
+/* ===== JS ===== */
+const password = "sandra";
+
+const passInput = document.getElementById("password-input");
+const passBtn = document.getElementById("password-btn");
+const passScreen = document.getElementById("password-screen");
+const contentScreen = document.getElementById("content-screen");
+const bgmusic = document.getElementById("bgmusic");
+
+passBtn.addEventListener("click", () => {
+  if(passInput.value === password){
+    passScreen.style.display = "none";
+    contentScreen.style.display = "flex";
+    bgmusic.play();
+    for(let i=0;i<15;i++){
+      let heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random()*100 + "vw";
+      heart.style.animationDuration = (3+Math.random()*3) + "s";
+      heart.innerText = "❤️";
+      contentScreen.appendChild(heart);
+    }
+  } else {
+    alert("الباسورد غلط!");
+  }
+});
+</script>
+
+</body>
+</html>
